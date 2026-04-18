@@ -1,0 +1,9 @@
+.quarto-title-meta {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: nowrap;
+}
+
+.quarto-title-meta > div {
+  min-width: max-content;
+}

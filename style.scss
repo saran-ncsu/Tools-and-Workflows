@@ -1,0 +1,31 @@
+/*-- scss:defaults --*/
+body {
+    // By default, EB Garamond uses "old-styles" numerics which have a baseline offset
+    // for some numerals. This turns that ugly feature off.
+    font-variant-numeric: lining-nums;
+}
+
+dl.code-annotation-container-grid dt {
+    // needed because I have changed the font
+    line-height: 20px !important;
+}
+
+// Hide #TOC-body on wide screens
+#TOC-body {
+    display: none;
+}
+
+// And show it one thin screens
+@media (max-width: 767.98px) {
+    #TOC-body {
+        display: block;
+    }
+}
+
+// @media print {
+//     // hide not-useful elements
+//     // site header, site footer, back-to-top button, CV cover image, sidebar
+//     header#quarto-header, footer, a#quarto-back-to-top, #quarto-margin-sidebar {
+//         display: none;
+//     }
+// }

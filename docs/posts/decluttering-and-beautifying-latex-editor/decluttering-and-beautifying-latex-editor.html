@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.28">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-04-17">
+<meta name="description" content="A practical guide to decluttering and customizing popular LaTeX editors - TeXstudio, VSCodium, and TeXShop">
+
+<title>Decluttering and Beautifying Your LaTeX Editor – Tools and Workflows</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b7eb3ced35dd28f0c673f192a36525f2.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9178cc5ea1cac6c8ed5f7de01e796fc8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap')
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap')
+</style>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Tools and Workflows</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Decluttering and Beautifying Your LaTeX Editor</h1>
+                  <div>
+        <div class="description">
+          A practical guide to decluttering and customizing popular LaTeX editors - TeXstudio, VSCodium, and TeXShop
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">LaTeX</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">April 17, 2026</p>
+      </div>
+    </div>
+    
+      <div>
+      <div class="quarto-title-meta-heading">Modified</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date-modified">April 17, 2026</p>
+      </div>
+    </div>
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#texstudio" id="toc-texstudio" class="nav-link active" data-scroll-target="#texstudio"><span class="header-section-number">1</span> TeXstudio</a></li>
+  <li><a href="#vscodium" id="toc-vscodium" class="nav-link" data-scroll-target="#vscodium"><span class="header-section-number">2</span> VSCodium</a></li>
+  <li><a href="#overleaf-via-vscodium" id="toc-overleaf-via-vscodium" class="nav-link" data-scroll-target="#overleaf-via-vscodium"><span class="header-section-number">3</span> Overleaf via VSCodium</a></li>
+  <li><a href="#overleaf-web" id="toc-overleaf-web" class="nav-link" data-scroll-target="#overleaf-web"><span class="header-section-number">4</span> Overleaf (Web)</a></li>
+  <li><a href="#texshop" id="toc-texshop" class="nav-link" data-scroll-target="#texshop"><span class="header-section-number">5</span> TeXShop</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+<nav id="TOC-body" role="doc-toc">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#texstudio" id="toc-texstudio"><span class="header-section-number">1</span> TeXstudio</a></li>
+  <li><a href="#vscodium" id="toc-vscodium"><span class="header-section-number">2</span> VSCodium</a></li>
+  <li><a href="#overleaf-via-vscodium" id="toc-overleaf-via-vscodium"><span class="header-section-number">3</span> Overleaf via VSCodium</a></li>
+  <li><a href="#overleaf-web" id="toc-overleaf-web"><span class="header-section-number">4</span> Overleaf (Web)</a></li>
+  <li><a href="#texshop" id="toc-texshop"><span class="header-section-number">5</span> TeXShop</a></li>
+  </ul>
+</nav>
+<p>There are many editors available for LaTeX writing, ranging from open-source and feature-rich to outdated and less appealing. The most commonly recommended setup is a local LaTeX installation paired with the VSCode LaTeX Workshop extension. While this setup is powerful, VSCode is a general-purpose editor typically used for other programming languages rather than as a dedicated LaTeX environment. As a result, even simple actions can feel less natural. For example, using the Cmd+B shortcut requires an additional Cmd+L prefix, and the LaTeX window can get lost among other open windows. To get the best of both worlds, I choose VSCodium as my primary dedicated LaTeX editor, with many settings customized, and it looks modern.</p>
+<p>A common challenge with LaTeX is not the typesetting itself, but the writing experience. The interface can feel cluttered, especially in the early stages, which makes it harder to focus on drafting ideas.</p>
+<p>So the question is: how do we make LaTeX feel usable and even enjoyable from the very first draft?</p>
+<p>After switching to Mac and spending time on the macapps subreddit, I have started to appreciate well-designed apps much more. One writing app that gets recommended a lot is iA Writer. Its philosophy is simple: distraction-free writing by stripping away interface clutter and separating writing from formatting. With LaTeX, we can’t fully separate formatting, but at least we can reduce the noise and make the experience much cleaner with the editor we use. Another app I like is Texifier, a polished paid LaTeX editor for macOS. It feels modern, and the visual design is clean and easy on the eyes. However, it has some caveats and issues, lack Windows support, and the PDF viewer resolution is not the sharpest. Inspired by tools like these, I have customized the setup of some popular free editors such as TeXstudio, VSCodium, and TeXShop on macOS. You can apply similar ideas to Overleaf as well, either through custom CSS or by using it alongside VSCodium.</p>
+<p>A few things that have made a noticeable difference for me:</p>
+<ol type="1">
+<li><p>Create your own custom class file and load packages there. It immediately makes your main document look much cleaner.</p></li>
+<li><p>Most editors come with a lot of toolbars, but you don’t need them once you are comfortable with LaTeX. Turning off the extras helps reduce visual clutter.</p></li>
+<li><p>You can write LaTeX in a basic text editor and compile separately, but modern editors add syntax highlighting and customization. That said, too many colors can be distracting. Choosing a simple color scheme, along with a good font, font size, and line spacing, can make a huge difference in how the editor feels.</p></li>
+</ol>
+<p>This post is not about setting up LaTeX from scratch. There are already many good <a href="https://mathgradboard.com/blog/resources/latex_guide/">guides</a> for that. Instead, the focus here is on reducing clutter, improving readability, and making LaTeX more enjoyable to use from the very beginning. The comparison between the default setup and the modified setups is shown below. The font used in the modified setups is the iA Writer typeface family, and it can be downloaded from this <a href="https://github.com/iaolo/iA-Fonts">link</a>.</p>
+<section id="texstudio" class="level3" data-number="1">
+<h3 data-number="1" class="anchored" data-anchor-id="texstudio"><span class="header-section-number">1</span> TeXstudio</h3>
+<p>The complete editor settings, including syntax highlighting colors, are provided in the <code>texstudio.ini</code> file (<a href="files/texstudio_mac.ini">Mac</a> / <a href="files/texstudio_win.ini">Windows</a>). I also modified the editor toolbar appearance using a Qt stylesheet, with some AI assistance. These changes are contained in the <a href="files/stylesheet.qss">stylesheet.qss</a> file. On macOS, both files belong in <code>~/.config/texstudio/</code>. On Windows, they belong in <code>%APPDATA%\texstudio</code>. Before copying the contents of the provided <code>.ini</code> file into <code>texstudio.ini</code>, please make a backup of the existing <code>texstudio.ini</code> file. Usually, <code>stylesheet.qss</code> does not exist, so you can copy it directly. These files are based on TeXstudio v4.9.3.</p>
+<p><strong>Key changes:</strong></p>
+<ul>
+<li><p><strong>General:</strong> Style set to Fusion (macOS) and Default (Windows), Color Scheme to Classic, Icon Theme to Colibre. Enable use system theme colors. The modified Qt stylesheet is based on these styles. If you use styles different from the recommended ones, the UI will not appear the same as shown in the images below.</p></li>
+<li><p><strong>Commands and Build:</strong> Auxiliary files are redirected to an <code>out</code> subdirectory to keep the project folder clean. The default compilation recipe I use is <code>pdflatex → bibtex → pdflatex x 2</code>&nbsp;. You can also switch it to <code>Latexmk</code> if you prefer.</p></li>
+<li><p><strong>Shortcuts</strong>: Changed toggle comment to Cmd+/ (Mac) and Ctrl+/ (Win).</p></li>
+<li><p><strong>GUI Scaling:</strong> The default scaling of tool bars is quite small; adjust this based on your display size.</p></li>
+<li><p><strong>Editor:</strong> iA Writer Duo V, size 20 and line spacing 160% (change based on your liking and screen size). Line numbers are currently disabled because word-wrapped lines are also numbered, and there is no option to suppress that.</p></li>
+<li><p><strong>Adv. Editor:</strong> “Use color in global TOC” set to No Color Background for a cleaner sidebar.</p></li>
+<li><p><strong>Syntax highlighting:</strong> Updated colors across basic highlighting and LaTeX-specific checks. You can see the specific colors after replacing your <code>texstudio.ini</code> file with the provided one.</p></li>
+<li><p><strong>Internal PDF viewer:</strong> Screen resolution bumped to 600 dpi for a sharper render.</p></li>
+</ul>
+<p>The Qt stylesheet changes the application background, toolbar colors, sidebar, editor tabs, the divider between panels, the status bar, and the line number gutter. A few things could not be changed: the solid black line between the editor and PDF viewer appears to be hard-coded, and the full file path in the top toolbar cannot be hidden except in full-screen mode on macOS. You can also enable auto-hide on the PDF viewer’s internal toolbar for an even cleaner look.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>TeXstudio Default</figcaption>
+<p><img src="images/Texstudio_default.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>TeXstudio Modified</figcaption>
+<p><img src="images/Texstudio_mod.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>TeXstudio Zen Mode (Working with just the editor)</figcaption>
+<p><img src="images/Texstudio_zen.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</section>
+<section id="vscodium" class="level3" data-number="2">
+<h3 data-number="2" class="anchored" data-anchor-id="vscodium"><span class="header-section-number">2</span> VSCodium</h3>
+<p>The extensions needed for this setup are:</p>
+<ul>
+<li><p><strong>LaTeX Workshop</strong> for compilation, PDF viewing, and SyncTeX</p></li>
+<li><p><strong>LTeX+</strong> for grammar and spell checking</p></li>
+<li><p><strong>Material Icon Theme</strong> (optional, for file icons)</p></li>
+</ul>
+<p>You can also refer to this <a href="https://paulwintz.com/latex-in-vscode/">link</a> for more detailed explanations on the LaTeX Workshop setup.</p>
+<p>Rather than pasting the full <code>settings.json</code> here (<a href="files/VSCodium_settings_light.json">Light Mode.json</a> / <a href="files/VSCodium_settings_dark.json">Dark Mode.json</a>), here are the most meaningful changes grouped by category. You can copy the contents of the <code>settings.json</code> file and paste them into VSCodium by clicking View &gt; Command Palette &gt; typing “Preferences: Open User Settings (JSON)” &gt; and pressing Enter.</p>
+<p><strong>Theme and font:</strong> The editor is set to Default Light Modern for both light and dark mode detection, which gives a clean, consistent look regardless of system appearance. The font is iA Writer Duo V at size 16 with a line height of 28.</p>
+<p><strong>Reducing visual clutter:</strong> The minimap, breadcrumbs, inline suggestions, line highlight, whitespace markers, rulers, and diff decorations in the gutter are all disabled. The scrollbar is set to auto-hide vertically and hidden horizontally. Bracket pair colorization is turned off. These changes strip away the visual noise that makes a general-purpose editor feel wrong for focused writing.</p>
+<p><strong>Editor behavior:</strong> Auto-save on focus change, format on save using <a href="https://github.com/cmhughes/latexindent.pl">latexindent</a> (need to install this), word wrap with indented continuation lines, and tab size of 2. Sticky scroll and selection highlighting are disabled.</p>
+<p><strong>LaTeX Workshop:</strong></p>
+<ul>
+<li><p>PDF viewer opens in a tab alongside the editor</p></li>
+<li><p>SyncTeX is triggered on double-click</p></li>
+<li><p>Outline syncs with the PDF viewer</p></li>
+<li><p>Auto-build runs on save</p></li>
+<li><p>Output files are sent to an <code>out</code> subdirectory</p></li>
+<li><p><strong>Error, warning, and information popups are suppressed to avoid interruptions</strong> (enable them if needed)</p></li>
+<li><p>The PDF background and border color are set to a neutral gray so page boundaries blend into the background</p></li>
+<li><p>Hover previews for math are disabled for a less jumpy experience (enable them if needed)</p></li>
+</ul>
+<p><strong>LTeX+ (grammar checking):</strong> Several overly aggressive rules are disabled, including <code>AGREEMENT_SENT_START</code>, <code>EN_A_VS_AN</code>, <code>UPPERCASE_SENTENCE_START</code>, and a handful of others that frequently trigger false positives in academic writing. Common LaTeX commands like <code>\cite{}</code>, <code>\cref{}</code>, <code>\todo{}</code>, and all macro definition commands are marked as <code>ignore</code> or <code>dummy</code> so the grammar checker does not flag them.</p>
+<p><strong>Syntax colors:</strong> Comments are green, keywords and functions are blue, types and numbers are orange, and strings are purple. Math environments, escape sequences, and text formatting commands like <code>\textbf</code> are highlighted in the same blue as keywords for visual consistency.</p>
+<p><strong>Keyboard shortcuts</strong>: To get the experience of native LaTeX editors, some of the basic keyboard shortcuts (bold, italics, underline, typewriter) have been modified. You can copy the contents of the <code>keybindings.json</code> file (<a href="files/keybindings_mac.json">Mac</a> / <a href="files/keybindings_win.json">Windows</a>) and paste them into VSCodium by clicking View &gt; Command Palette &gt; typing “Preferences: Open Keyboard Shortcuts (JSON)” &gt; and pressing Enter. You can similarly add and modify your favorite shortcuts.</p>
+<p><strong>Zen mode</strong>: If you just want the main editor and PDF viewer without any toolbars, Zen Mode is useful. You can activate it by clicking View &gt; Appearance &gt; Zen Mode or by using the keyboard shortcut (cmd+k z).</p>
+<p><strong>Mac Users:</strong> If you have BetterTouchTool, you can create a Cmd + Click shortcut to go to the PDF location, similar to the functionality in TeXstudio and TeXShop.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>VSCodium Default</figcaption>
+<p><img src="images/vscodium_default.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>VSCodium Modified</figcaption>
+<p><img src="images/vscodium_mod.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>VSCodium Zen Mode (View &gt; Appearance &gt; Zen Mode)</figcaption>
+<p><img src="images/vscodium_zen.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>VSCodium Dark Zen Mode (View &gt; Appearance &gt; Zen Mode)</figcaption>
+<p><img src="images/vscodium_dark_zen.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</section>
+<section id="overleaf-via-vscodium" class="level3" data-number="3">
+<h3 data-number="3" class="anchored" data-anchor-id="overleaf-via-vscodium"><span class="header-section-number">3</span> Overleaf via VSCodium</h3>
+<p>Some users have reported connection issues with the Overleaf Workshop extension in VSCode, but over the past two years, I have not experienced a single problem. The <a href="https://open-vsx.org/vscode/item?itemName=iamhyc.overleaf-workshop">Overleaf Workshop</a> extension can be installed from the Extensions Marketplace. Follow the official instructions to connect to the Overleaf server. I have updated the built-in PDF viewer toolbar with a few styling changes to give it a more modern look. Replace the contents of the <code>index.js</code> file located at <code>~/.vscode-oss/extensions/iamhyc.overleaf-workshop-0.15.8/views/pdf-viewer/</code> with <a href="files/index_mod.js">index_mod.js</a> file. Change the version number if yours is different. On Windows, it is located at <code>%USERPROFILE%.vscode-oss\extensions\iamhyc.overleaf-workshop-0.15.8-universal\views\pdf-viewer</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Overleaf via VSCodium</figcaption>
+<p><img src="images/overleaf_vs_mod.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</section>
+<section id="overleaf-web" class="level3" data-number="4">
+<h3 data-number="4" class="anchored" data-anchor-id="overleaf-web"><span class="header-section-number">4</span> Overleaf (Web)</h3>
+<p>You can apply the same coloring scheme to the Overleaf web editor using a custom CSS file. Install the <a href="https://github.com/openstyles/stylus">Stylus</a> extension (or an equivalent alternative) and copy the CSS content from <a href="files/Overleaf_web.css">Overleaf_web.css</a> file. The iA Writer font can also be loaded directly via CSS so the web editor matches your local setup.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Overleaf Web</figcaption>
+<p><img src="images/overleaf_web_mod.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</section>
+<section id="texshop" class="level3" data-number="5">
+<h3 data-number="5" class="anchored" data-anchor-id="texshop"><span class="header-section-number">5</span> TeXShop</h3>
+<p>I do not use TeXShop heavily, but I created a matching theme <a href="files/Modified.plist">Modified.plist</a>. To use this theme, copy the file to <code>~/Library/TeXShop/Themes</code>&nbsp;and modify the other preferences as shown below:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>TeXShop Modified</figcaption>
+<p><img src="images/TeXShop_Mod.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Source</figcaption>
+<p><img src="images/TeXShop_Source.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Editor</figcaption>
+<p><img src="images/TeXShop_Editor.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Preview</figcaption>
+<p><img src="images/TeXShop_Preview.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Console</figcaption>
+<p><img src="images/TeXShop_Console.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Themes</figcaption>
+<p><img src="images/TeXShop_Themes.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

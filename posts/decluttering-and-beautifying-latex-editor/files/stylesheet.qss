@@ -1,0 +1,98 @@
+/* General Application Background */
+QMainWindow, QDialog {
+    background-color: #F8F9FA;
+    border: none !important;
+}
+
+
+/* Toolbars */
+QToolBar {
+    background-color: #F8F9FA;
+    border: none;
+}
+
+/* Sidebar (Structure/Files) */
+QTreeView {
+    background-color: #FFFFFF;
+    border: none !important;
+    selection-background-color: #E2E8F0;
+    selection-color: #000000;
+    outline: none;
+}
+
+QTreeView::item {
+    padding: 4px;
+}
+
+
+QTreeView::item:hover {
+    background-color: #EAECEF;
+}
+
+/* Removes the border from the side panels and splitters */
+QTreeView, QDockWidget {
+    border: none !important;
+}
+
+/* The frame that holds the editor right below the tabs */
+QTabWidget::pane {
+    border: 0px solid transparent !important;
+    border-top: 0px solid transparent !important;
+    border-bottom: 0px solid transparent !important;
+    border-left: 0px solid transparent !important;
+    border-right: 0px solid transparent !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Target the widget and all its inner generic containers */
+QTabWidget, QTabWidget > QWidget {
+    background-color: #EAECEF !important;
+    border: none !important;
+}
+
+/* Hides the structural line Fusion draws behind/around tabs */
+QTabBar::base {
+    border: 0px solid transparent !important;
+    height: 0px !important;
+}
+
+QTabBar::tab {
+    background-color: #EAECEF;
+    color: #555555;
+    padding: 6px 16px;
+    border: none;
+    border-right: 1px solid #D5D5D5;
+}
+
+QTabBar::tab:selected {
+    background-color: #FFFFFF;
+    color: #000000;
+    font-weight: bold;
+    border-top: 2px solid #007AFF; /* macOS Blue accent */
+
+    /* Pull the tab down slightly to merge perfectly with the editor */
+    margin-bottom: -1px;
+    padding-bottom: 7px;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #BFE8F4;
+}
+
+/* Status Bar */
+QStatusBar {
+    background-color: #F8F9FA;
+    color: #666666;
+}
+
+QEditor {
+    background-color: #FFFFFF;
+}
+
+
+/* Line Number / Margin Panels */
+QEditor QPanel {
+    background-color: #FFFFFF; /* Matches the editor background */
+    color: #B0B0B0;            /* Fades the line number text to light grey */
+    border: none;              /* Removes any separator lines */
+}

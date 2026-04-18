@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.28">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2025-04-17">
+<meta name="description" content="A comprehensive guide to scientific plotting using Matplotlib">
+
+<title>The Art of Scientific Plotting – Tools and Workflows</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-b7eb3ced35dd28f0c673f192a36525f2.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-00bef0877100adab1675c8f9476eb5d3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap')
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap')
+</style>
+
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Tools and Workflows</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">The Art of Scientific Plotting</h1>
+                  <div>
+        <div class="description">
+          A comprehensive guide to scientific plotting using Matplotlib
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">python</div>
+                <div class="quarto-category">Matplotlib</div>
+                <div class="quarto-category">LaTeX</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">April 17, 2025</p>
+      </div>
+    </div>
+    
+      <div>
+      <div class="quarto-title-meta-heading">Modified</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date-modified">April 17, 2026</p>
+      </div>
+    </div>
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#matplotlib-interfaces-pyplot-versus-axes" id="toc-matplotlib-interfaces-pyplot-versus-axes" class="nav-link" data-scroll-target="#matplotlib-interfaces-pyplot-versus-axes"><span class="header-section-number">2</span> Matplotlib Interfaces: <code>pyplot</code> versus <code>axes</code></a></li>
+  <li><a href="#pyplot-implicit-interface" id="toc-pyplot-implicit-interface" class="nav-link" data-scroll-target="#pyplot-implicit-interface"><span class="header-section-number">3</span> <code>pyplot</code> Implicit Interface</a>
+  <ul class="collapse">
+  <li><a href="#improvements" id="toc-improvements" class="nav-link" data-scroll-target="#improvements"><span class="header-section-number">3.1</span> Improvements</a></li>
+  <li><a href="#figure-size-and-output-format" id="toc-figure-size-and-output-format" class="nav-link" data-scroll-target="#figure-size-and-output-format"><span class="header-section-number">3.2</span> Figure Size and Output Format</a></li>
+  <li><a href="#font-type" id="toc-font-type" class="nav-link" data-scroll-target="#font-type"><span class="header-section-number">3.3</span> Font Type</a></li>
+  <li><a href="#font-size" id="toc-font-size" class="nav-link" data-scroll-target="#font-size"><span class="header-section-number">3.4</span> Font Size</a></li>
+  <li><a href="#plot-sizewidth" id="toc-plot-sizewidth" class="nav-link" data-scroll-target="#plot-sizewidth"><span class="header-section-number">3.5</span> Plot size/width</a></li>
+  <li><a href="#legend" id="toc-legend" class="nav-link" data-scroll-target="#legend"><span class="header-section-number">3.6</span> Legend</a></li>
+  <li><a href="#axes-frame-ticks-and-grid" id="toc-axes-frame-ticks-and-grid" class="nav-link" data-scroll-target="#axes-frame-ticks-and-grid"><span class="header-section-number">3.7</span> Axes Frame, Ticks, and Grid</a></li>
+  <li><a href="#color" id="toc-color" class="nav-link" data-scroll-target="#color"><span class="header-section-number">3.8</span> Color</a></li>
+  <li><a href="#pyplot-complete-code" id="toc-pyplot-complete-code" class="nav-link" data-scroll-target="#pyplot-complete-code"><span class="header-section-number">3.9</span> <code>pyplot</code> complete code</a></li>
+  <li><a href="#matplotlib-styles" id="toc-matplotlib-styles" class="nav-link" data-scroll-target="#matplotlib-styles"><span class="header-section-number">3.10</span> Matplotlib Styles</a></li>
+  <li><a href="#multiple-subplots" id="toc-multiple-subplots" class="nav-link" data-scroll-target="#multiple-subplots"><span class="header-section-number">3.11</span> Multiple Subplots</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="letter12.mplstyle"><i class="bi bi-file-code"></i>mplstyle</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+<nav id="TOC-body" role="doc-toc">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#matplotlib-interfaces-pyplot-versus-axes" id="toc-matplotlib-interfaces-pyplot-versus-axes"><span class="header-section-number">2</span> Matplotlib Interfaces: <code>pyplot</code> versus <code>axes</code></a></li>
+  <li><a href="#pyplot-implicit-interface" id="toc-pyplot-implicit-interface"><span class="header-section-number">3</span> <code>pyplot</code> Implicit Interface</a>
+  <ul>
+  <li><a href="#improvements" id="toc-improvements"><span class="header-section-number">3.1</span> Improvements</a></li>
+  <li><a href="#figure-size-and-output-format" id="toc-figure-size-and-output-format"><span class="header-section-number">3.2</span> Figure Size and Output Format</a></li>
+  <li><a href="#font-type" id="toc-font-type"><span class="header-section-number">3.3</span> Font Type</a></li>
+  <li><a href="#font-size" id="toc-font-size"><span class="header-section-number">3.4</span> Font Size</a></li>
+  <li><a href="#plot-sizewidth" id="toc-plot-sizewidth"><span class="header-section-number">3.5</span> Plot size/width</a></li>
+  <li><a href="#legend" id="toc-legend"><span class="header-section-number">3.6</span> Legend</a></li>
+  <li><a href="#axes-frame-ticks-and-grid" id="toc-axes-frame-ticks-and-grid"><span class="header-section-number">3.7</span> Axes Frame, Ticks, and Grid</a></li>
+  <li><a href="#color" id="toc-color"><span class="header-section-number">3.8</span> Color</a></li>
+  <li><a href="#pyplot-complete-code" id="toc-pyplot-complete-code"><span class="header-section-number">3.9</span> <code>pyplot</code> complete code</a></li>
+  <li><a href="#matplotlib-styles" id="toc-matplotlib-styles"><span class="header-section-number">3.10</span> Matplotlib Styles</a></li>
+  <li><a href="#multiple-subplots" id="toc-multiple-subplots"><span class="header-section-number">3.11</span> Multiple Subplots</a></li>
+  </ul></li>
+  </ul>
+</nav>
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>In my experience, many students and researchers invest significant effort into producing high-quality scientific work. However, when it comes to presenting their results, whether in journal papers, conference talks, or posters, the figures often fall short. Low-resolution images, inconsistent formatting, and cluttered visuals can take away from otherwise excellent work.</p>
+<p>We put a lot of thought into how we present ourselves during seminars, conferences, or thesis defenses. The same level of care should go into how we present our visual materials. Figures are not just decorative, they are essential tools for communicating complex ideas clearly and effectively. In many cases, they are one of the first things readers look at in a paper or presentation.</p>
+<p>This post shares practical tips for creating publication-ready scientific figures using Matplotlib in Python. While the focus is on Matplotlib, many of the same principles apply to tools like MATLAB or even Excel, although it is best to avoid Excel for final figures.</p>
+<p>These days, there are many wrappers, GitHub projects, and blog posts built around Matplotlib that offer ready-made themes and color palettes. While these can be helpful starting points, there are a few core elements that still require your attention, such as figure format, font selection, legend placement, and overall clarity. Even if you are using Matplotlib’s default settings, small adjustments can make a big difference in the polish and professionalism of your figures.</p>
+<p>Of course, it is fine to use rough plots early on to explore data or share quick results with your advisor. But those same plots should not be used in your final paper or presentation. If your research is strong, your visuals should reflect that. This guide will help you bring your figures up to the standard your work deserves.</p>
+</section>
+<section id="matplotlib-interfaces-pyplot-versus-axes" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="matplotlib-interfaces-pyplot-versus-axes"><span class="header-section-number">2</span> Matplotlib Interfaces: <code>pyplot</code> versus <code>axes</code></h2>
+<p>Matplotlib is a widely used, object-oriented plotting library offering <strong><a href="https://matplotlib.org/stable/users/explain/figure/api_interfaces.html#api-interfaces">two primary interfaces</a></strong> for creating figures: <code>pyplot</code> and <code>axes</code>. Knowing when to use each approach can be important for generating effective figures.</p>
+<ul>
+<li><strong><a href="https://matplotlib.org/stable/api/pyplot_summary.html#module-matplotlib.pyplot"><code>pyplot</code></a>: Implicit (State-Based) Interface</strong> - This interface follows a MATLAB-like approach, where plotting functions operate on the current figure and axes behind the scenes. It is concise and convenient, making it ideal for quick visualizations or simple scripts, but it offers less control and flexibility.</li>
+<li><strong><a href="https://matplotlib.org/stable/api/axes_api.html"><code>axes</code></a>: Explicit (Object-Oriented) Interface</strong> - This interface provides fine-grained control over figures and axes by working directly with figure and axes objects. It is recommended for more complex figures, such as multi-panel figures or customized layouts.</li>
+</ul>
+<p>The distinction between these interfaces can be initially confusing, especially when examples online mix both approaches. As a general guideline, the explicit object-oriented interface is better for multiple or intricate figures, while the implicit <code>pyplot</code> interface works well for simpler, single-subplot use cases.</p>
+<p>Despite the differences, <code>pyplot</code> is almost always imported, regardless of which interface is chosen. This is because <code>pyplot</code> includes convenient utility functions that are essentially wrappers for <code>axes</code> methods, aiding in figure creation and management. Functions like <code>pyplot.figure</code>, <code>pyplot.subplot</code>, <code>pyplot.subplots</code>, and <code>pyplot.savefig</code> simplify common tasks and often serve as useful starting points.</p>
+<p>This tutorial focuses only on the <code>pyplot</code> implicit interface, using a single subplot within a figure as the main example. The last section explains how to create multiple subplots within a single figure. For more details, you can refer to the official <a href="https://matplotlib.org/stable/tutorials/pyplot.html"><code>pyplot</code> tutorial</a>.</p>
+</section>
+<section id="pyplot-implicit-interface" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="pyplot-implicit-interface"><span class="header-section-number">3</span> <code>pyplot</code> Implicit Interface</h2>
+<p>The first step is to import the necessary libraries. We will use NumPy and Matplotlib for this illustration, and will import more libraries as needed. Note that <code>pyplot</code> is imported as <code>plt</code>, so do not confuse it with <code>plot</code>, which is one of the functions within <code>pyplot</code>.</p>
+<div id="d4699c887a922ca8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2025-04-02T21:58:05.741791Z&quot;,&quot;start_time&quot;:&quot;2025-04-02T21:58:05.731364Z&quot;}}" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import necessary libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>To illustrate, let’s plot the sine and cosine functions, with the data generated as follows.</p>
+<div id="e8f6c194700d9ff6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2025-04-02T21:58:05.764866Z&quot;,&quot;start_time&quot;:&quot;2025-04-02T21:58:05.753297Z&quot;}}" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate data for sine and cosine functions</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">200</span>)  <span class="co"># Generate 200 values between 0 and 20</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>y_sin <span class="op">=</span> np.sin(x)  <span class="co"># Compute sine values</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>y_cos <span class="op">=</span> np.cos(x)  <span class="co"># Compute cosine values</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Here is how a Matplotlib figure looks with all the default settings. We will examine these settings later. Since we will use these <code>plt</code> commands multiple times, I have defined a function called <code>sincos_plot()</code> to simplify the process. We will update this function as we add more commands.</p>
+<div id="f3795f1f80312909" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2025-04-02T21:58:05.879646Z&quot;,&quot;start_time&quot;:&quot;2025-04-02T21:58:05.779281Z&quot;}}" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define a function to plot sine and cosine functions</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sincos_plot(title):</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">    Plots sine and cosine functions with labels, title, and legend.</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">        title (str): Title of the plot.</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, y_sin, label<span class="op">=</span><span class="st">'sin'</span>)  <span class="co"># Plot sine function with a label</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, y_cos, label<span class="op">=</span><span class="st">'cos'</span>)  <span class="co"># Plot cosine function with a label</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">"Time (s)"</span>)  <span class="co"># Label for the x-axis</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    plt.ylabel(<span class="st">"Amplitude (m)"</span>)  <span class="co"># Label for the y-axis</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    plt.title(title)  <span class="co"># Set the title of the plot</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    plt.legend()  <span class="co"># Display the legend</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    plt.show()  <span class="co"># Show the plot</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Call the function to plot with default options</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>sincos_plot(title<span class="op">=</span><span class="st">'Default Options'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-5-output-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>What are the issues with this figure? It looks pixelated because most of us save it in JPG or PNG format, which I will discuss further later on. The fonts appear unappealing compared to the rest of the document. Additionally, the aspect ratio (figure height vs.&nbsp;width) and legend location can be improved. This is just a simple figure, but take a look at some of the figures you have previously generated and see if you can identify some of these issues. Now, let us explore various ways to improve the figure.</p>
+<section id="improvements" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="improvements"><span class="header-section-number">3.1</span> Improvements</h3>
+<p>The Matplotlib library offers features to modify the appearance of each component of a figure. These features include options for altering the background, adding and customizing grids, adjusting the placement and appearance of titles, ticks, and text, as well as setting fonts for various graph elements, among other things. However, due to the vast number of parameters, configuring all of them can be a challenging task. We will focus on key areas: figure size and output format, font type, font and plot sizes, legend, axes frame, ticks, and grid. Before making modifications, consider reviewing the <a href="https://matplotlib.org/3.1.1/gallery/showcase/anatomy.html">anatomy</a> of a Matplotlib figure, which will guide us in customizing various elements in the following sections.</p>
+<p>In Matplotlib, a figure is the overall container for a plot. It includes everything you see, such as one or more plots, titles, and labels. Axes (<a href="https://matplotlib.org/stable/users/explain/quick_start.html">different from axis</a>) refer to the actual plots inside the figure where data is drawn, and each Axes can have its own set of properties, such as x- and y-axis, title, labels, and limits.</p>
+<p>One common analogy you see on the web explaining these two is that a figure is like a canvas, while axes are like individual paintings on that canvas. A figure can contain none or multiple axes (such as in subplots).</p>
+<p>Note: This figure was created using Matplotlib and later edited with Affinity Designer.</p>
+<p><img src="anatomy_ad.svg" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>Each time Matplotlib loads, whether you use the <code>pyplot</code> or <code>axes</code> interface, it defines a runtime configuration (rc) with default values for every figure element. This configuration can be adjusted by changing the values in <code>rcParams</code>, a dictionary that holds default values for various figure elements such as colors, fonts, line styles, and figure sizes. <code>rcParams</code> provides a way to set global styling preferences, ensuring consistent and visually appealing figures across multiple visualizations within a script or notebook. Changes to <code>rcParams</code> remain in effect throughout the Matplotlib session (or notebook) unless explicitly reset. To restore default values, you can use <code>rcParams.update(matplotlib.rcParamsDefault)</code>. There are many ways to change the default values, as detailed in the <a href="https://matplotlib.org/stable/users/explain/customizing.html">official documentation</a>.</p>
+<p>Most of these elements can also be changed using <code>pyplot</code> functions. Essentially, <code>pyplot</code> modifies the <code>rcParams</code> in the backend. In the upcoming sections, we will adjust the <code>rcParams</code> parameters for each component, as we want most of these settings to be applied globally. I will also provide the final code on how to change these parameters using <code>pyplot</code> functions.</p>
+</section>
+<section id="figure-size-and-output-format" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="figure-size-and-output-format"><span class="header-section-number">3.2</span> Figure Size and Output Format</h3>
+<section id="figure-width-and-height" class="level4" data-number="3.2.1">
+<h4 data-number="3.2.1" class="anchored" data-anchor-id="figure-width-and-height"><span class="header-section-number">3.2.1</span> Figure width and height</h4>
+<p>When creating high-quality figures, one of the first considerations should be the figure size and output format. A common mistake is setting the figure width too large for multiple subplots or too small for simpler plots. While these sizes may look fine in your plotting environment, problems often arise when figures are inserted into documents. They typically need to be scaled up or down to match the text width, which can distort font sizes and make labels, legends, and other elements difficult to read.</p>
+<p>The default width and height of a Matplotlib figure are [6.4, 4.8] inches. There is no universal rule for selecting the figure’s dimensions, as the ideal size depends on the type of figure you are generating. However, here are some practical guidelines to help you make the right choices.</p>
+<p>For technical reports in a single-column format, letter-size paper (8.5 × 11 inches) with 1-inch margins on both sides results in a usable text width of 6.5 inches. If you want a figure to span the full width of the text, setting the figure width to 6.5 inches is a good starting point. You can apply the same logic to other templates or formats by checking their text width and adjusting your figure accordingly. It is best to define the correct width directly when generating the figure in Matplotlib, rather than significantly scaling it down later.</p>
+<p>To define the height, it is common practice to use an aspect ratio. Most figures are wider than they are tall, which is generally more visually appealing, especially for plots like time series or comparative bar charts. Modern screens and presentation formats often favor a 16:9 ratio over the older 4:3 format used in earlier templates. You can experiment with different ratios depending on the content and layout of your figure. In some cases, the height can exceed the width.</p>
+<p>For simpler figures, using less than the full text width can maintain a clean and visually balanced layout. For example, the text width of this blog page is approximately 8.33 inches, but using 6.5 inches provides consistency and readability. For more complex figures, such as those with multiple subplots or intended for two-column templates, using the full width helps ensure that all elements remain clear and legible.</p>
+<div id="3daa9e7eeca85559" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2025-04-02T21:58:05.989576Z&quot;,&quot;start_time&quot;:&quot;2025-04-02T21:58:05.888257Z&quot;}}" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Adjust figure size and re-plot</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">15</span> <span class="op">*</span> <span class="dv">9</span> <span class="op">/</span> <span class="dv">16</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>sincos_plot(title<span class="op">=</span><span class="st">'Scaling down the figure width of 15 inch'</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># The `rcParams` for figure size will be applied to the next figure</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-6-output-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="6a64b815ff1f0c4b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2025-04-02T21:58:06.095471Z&quot;,&quot;start_time&quot;:&quot;2025-04-02T21:58:06.001812Z&quot;}}" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Set figure size parameters</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>plt_width <span class="op">=</span> (<span class="fl">8.5</span> <span class="op">-</span> <span class="dv">2</span> <span class="op">*</span> <span class="dv">1</span>) <span class="op">*</span> <span class="dv">1</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>aspect_ratio <span class="op">=</span> <span class="fl">0.4</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>plt_height <span class="op">=</span> plt_width <span class="op">*</span> aspect_ratio</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Apply figure size to rcParams</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> rcParams</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'figure.figsize'</span>] <span class="op">=</span> (plt_width, plt_height)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>sincos_plot(title<span class="op">=</span><span class="st">'Figure width = 6.5 inch'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-7-output-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="output-format-and-save-options" class="level4" data-number="3.2.2">
+<h4 data-number="3.2.2" class="anchored" data-anchor-id="output-format-and-save-options"><span class="header-section-number">3.2.2</span> Output format and save options</h4>
+<p>When saving figures, choosing the appropriate file format based on the figure’s intended use is crucial. Image formats can be broadly categorized into <strong><em>raster</em></strong> and <strong><em>vector</em></strong> types.</p>
+<p>Raster images store data as a grid of pixels, making them resolution-dependent. Common raster formats include PNG, JPEG, and TIFF. The default resolution in Matplotlib is 100 DPI, but most journals require a minimum of 300 DPI. Higher DPI values generally produce sharper images, but raster formats are not ideal for resizing. Enlarging a raster image can lead to pixelation or blurriness.</p>
+<p>Vector images represent graphical elements as mathematical paths, making them resolution-independent. Common vector formats include SVG, PDF, and EPS. These are highly recommended for scientific publications because they scale cleanly, maintain sharpness at any size, and provide a professional-quality appearance. However, if your figure includes a large number of data points, vector rendering may become slow or problematic. In such cases, a high-DPI PNG is a good alternative. This <a href="https://jeffhuang.com/illustrative-notes-for-publishing-aesthetics/">blog post</a> offers many great tips for getting the most precise text and images for publication.</p>
+<p>If you are using LaTeX for document or presentation preparation, save your figures in PDF format. For PowerPoint, which is commonly used for presentations, save your figures in SVG format if you are on Windows, as these can be easily imported into PowerPoint or Word. If you are using macOS, you can paste PDF files directly into PowerPoint without any loss of quality, which simplifies the process.</p>
+<p>Always save your figures using <code>pyplot</code>’s <code>savefig()</code> function, rather than saving manually from the output window. This ensures that all your figure settings, such as size, resolution, and layout adjustments, are preserved. The updated <code>sincos_plot_save()</code> function will include this saving capability, allowing you to specify the filename and desired file format.</p>
+<p>By default, <code>savefig()</code> adds extra white space around the figure, and sometimes labels or titles may get clipped. A commonly used solution is <code>bbox='tight'</code>, which removes extra padding, but this can shrink the overall figure size. A better approach is to enable <code>figure.constrained_layout.use</code>, which automatically adjusts spacing to ensure elements are well positioned and nothing gets cut off, without altering the intended figure dimensions.</p>
+<div id="3f4653c6f658a0a0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2025-04-02T21:58:06.275621Z&quot;,&quot;start_time&quot;:&quot;2025-04-02T21:58:06.108570Z&quot;}}" data-fig-format="png" data-fig-dpi="300" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Update DPI and savefig parameters</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'savefig.dpi'</span>] <span class="op">=</span> <span class="dv">300</span>  <span class="co"># High resolution for saving figures</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'savefig.bbox'</span>] <span class="op">=</span> <span class="st">'tight'</span>  <span class="co"># Remove extra padding when saving figures</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a directory for saving figures</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>savepath <span class="op">=</span> <span class="st">'figures'</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>os.makedirs(savepath, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Define a function to save sine and cosine plots</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sincos_plot_save(title, fname):</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">    Plots and saves sine and cosine functions with labels, title, and legend.</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">        title (str): Title of the plot.</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co">        fname (str): Filename to save the plot.</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>    plt.figure()</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, y_sin, label<span class="op">=</span><span class="st">'sin'</span>)</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, y_cos, label<span class="op">=</span><span class="st">'cos'</span>)</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">"Time (s)"</span>)</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    plt.ylabel(<span class="st">"Amplitude (m)"</span>)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    plt.title(title)</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    plt.legend()</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>    plt.savefig(os.path.join(savepath, fname))  <span class="co"># Save the plot</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Save the vector plot in PDF format (for the web version SVG is used)</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>sincos_plot_save(title<span class="op">=</span><span class="st">'Vector format, bbox = tight'</span>, fname<span class="op">=</span><span class="st">'sincos_bbox.pdf'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-9-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="4c4ade6b" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'savefig.bbox'</span>] <span class="op">=</span> <span class="va">None</span> <span class="co"># Reset</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'figure.constrained_layout.use'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>sincos_plot_save(title<span class="op">=</span><span class="st">'Vector format, constrained_layout'</span>, fname<span class="op">=</span><span class="st">'sincos_constrained.pdf'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-10-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The figure included here is a raster image but still looks better because it uses 300 dpi. However, if you zoom in, the pixelation problem appears. Moreover, when we copy raster images into Word or PowerPoint or send them to a journal, programs can compress the figures, and they may look pixelated.</p>
+<div id="122132cef58a303a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2025-04-02T21:58:06.424385Z&quot;,&quot;start_time&quot;:&quot;2025-04-02T21:58:06.296696Z&quot;}}" data-fig-width="6.5in" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sincos_plot_save(title<span class="op">=</span><span class="st">'Raster Format, DPI = 300'</span>, fname<span class="op">=</span><span class="st">'sincos.png'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p><img src="sincos.png" alt="Your Image" width="624px" style="display: block; margin-left: auto; margin-right: auto;"></p>
+</section>
+</section>
+<section id="font-type" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="font-type"><span class="header-section-number">3.3</span> Font Type</h3>
+<p>For scientific writing, LaTeX is the preferred choice. Consequently, the best font to use for all graph elements in Matplotlib is Computer Modern, as it integrates seamlessly with the document and maintains a professional appearance. In MATLAB, using LaTeX rendering in figures is straightforward, but it is a bit trickier in Python. In this section, I’ll demonstrate how to use Computer Modern (cm) fonts included with Matplotlib, although this support is somewhat <a href="https://matplotlib.org/stable/users/explain/text/mathtext.html">limited</a>.</p>
+<div id="ee7c81f3" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Font settings: LaTeX-style</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'serif'</span>          <span class="co"># Set font family to serif</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.serif'</span>] <span class="op">=</span> <span class="st">'cmr10'</span>           <span class="co"># Use Computer Modern Roman</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'mathtext.fontset'</span>] <span class="op">=</span> <span class="st">'cm'</span>        <span class="co"># Use TeX-style math rendering</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">"axes.formatter.use_mathtext"</span>] <span class="op">=</span> <span class="va">True</span>  <span class="co"># Properly render minus signs</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>sincos_plot_save(title<span class="op">=</span><span class="st">'LaTeX font'</span>, fname<span class="op">=</span><span class="st">'sincos_LaTeX.pdf'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-14-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>While the figure above looks clean, vector figures rendered with an external LaTeX installation can appear dim on webpages, one of the main criticisms of using Computer Modern. However, it blends well in PDF documents. It is also possible to use other <a href="https://www.tug.org/FontCatalogue/cmrfonts.html">variants</a> of the Computer Modern font that offer thicker or heavier weights.</p>
+<p>For various reasons, LaTeX might not be an option. However, we can still choose a superior font family compared to the default Matplotlib font, which is DejaVu Sans. There are various <a href="https://matplotlib.org/stable/gallery/text_labels_and_annotations/font_family_rc.html">font families and types</a> available for use. Here are some Matplotlib core fonts that look good.</p>
+<p>Check out this <a href="https://about.easil.com/serif-vs-sans-serif/">link</a> to understand the differences between Serif and Sans Serif fonts, and use this <a href="https://jonathansoma.com/lede/data-studio/matplotlib/list-all-fonts-available-in-matplotlib-plus-samples/">link</a> to see the fonts available on your machine.</p>
+<div id="fa328e7dbe33bc7b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;ExecuteTime&quot;,&quot;value&quot;:{&quot;end_time&quot;:&quot;2025-04-02T21:58:07.201430Z&quot;,&quot;start_time&quot;:&quot;2025-04-02T21:58:06.929214Z&quot;}}" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># STIXGeneral font (available in matplotlib)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'serif'</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.serif'</span>] <span class="op">=</span> <span class="st">'STIXGeneral'</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>sincos_plot_save(title<span class="op">=</span><span class="st">'STIXGeneral font'</span>, fname<span class="op">=</span><span class="st">'sincos_STIX.pdf'</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Helvetica (sans-serif) font</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># If the font is not available on your machine, the default sans-serif font will be used</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co"># You can replace Helvetica with another sans-serif font available on your system such as Arial</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'sans-serif'</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.sans-serif'</span>] <span class="op">=</span> <span class="st">'Helvetica'</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>sincos_plot_save(title<span class="op">=</span><span class="st">'Helvetica font'</span>, fname<span class="op">=</span><span class="st">'sincos_Helvetica.pdf'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-15-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-15-output-2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Now that we have discussed figure size and font options, let’s explore how to manipulate various graph elements such as font sizes, widths, legend position, axes frame, grid and tick parameters (major, minor, width, direction), and color.</p>
+</section>
+<section id="font-size" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="font-size"><span class="header-section-number">3.4</span> Font Size</h3>
+<p>Font size is crucial for ensuring that your data is readable and consistent with the rest of your document. Selecting the right font size for axis labels, tick marks, titles, and annotations can make the difference between a clear, effective figure and one that appears too cramped or overly large when included in a document.</p>
+<p>A good rule of thumb is to keep figure text sizes close to the document’s body text size or slightly smaller. For example, if your paper uses 12-point body text, your figure labels should typically be in the 9–11 pt range. This ensures readability when the figure is inserted into a document or printed.</p>
+<p>Here are some recommendations for font sizes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Element</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Axis Labels and Legends</td>
+<td>10–11 pt; Match body text size for readability without zooming in</td>
+</tr>
+<tr class="even">
+<td>Tick Labels</td>
+<td>9–10 pt; Can be slightly smaller but should remain legible when scaled down</td>
+</tr>
+<tr class="odd">
+<td>Annotations or Text</td>
+<td>9–11 pt; Same as axis labels or slightly smaller, based on importance</td>
+</tr>
+<tr class="even">
+<td>Title (within the figure)</td>
+<td>12–13 pt; Use for emphasis if needed, though titles are often better placed in captions</td>
+</tr>
+</tbody>
+</table>
+<p>Matplotlib follows a similar approach by automatically adjusting font sizes for various components of a figure. The default font size is 10 points, with other sizes primarily categorized as small, medium, and large, corresponding to scale factors of 0.833, 1, and 1.2, respectively. Specifically, axis labels and legend text use the medium font size (10 pt), titles are set to large (12 pt), and x and y tick labels also use the medium size (10 pt). If a new default font size is set, all text elements are proportionally scaled. There are many other <a href="https://github.com/matplotlib/matplotlib/blob/v3.5.1/lib/matplotlib/font_manager.py#L51-L62">categories</a> available. It is better to set font sizes individually for each component. In this example, the font sizes of figures on the webpage are adjusted to correspond with the text size of the webpage, which is approximately 12 pt.</p>
+<div id="ac090bd7" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset back to LaTeX-style serif font</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'serif'</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.serif'</span>] <span class="op">=</span> <span class="st">'cmr10'</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'mathtext.fontset'</span>] <span class="op">=</span> <span class="st">'cm'</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">"axes.formatter.use_mathtext"</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Set font sizes</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.labelsize'</span>] <span class="op">=</span> <span class="dv">11</span>     <span class="co"># font size of x and y labels</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.labelpad'</span>] <span class="op">=</span> <span class="dv">5</span>       <span class="co"># space between label and axis (default is 4)</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'legend.fontsize'</span>] <span class="op">=</span> <span class="dv">11</span>    <span class="co"># font size of legend</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.labelsize'</span>] <span class="op">=</span> <span class="dv">10</span>    <span class="co"># font size of xticks labels</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.labelsize'</span>] <span class="op">=</span> <span class="dv">10</span>    <span class="co"># font size of yticks labels</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.titlesize'</span>] <span class="op">=</span> <span class="dv">12</span>     <span class="co"># font size of title</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>sincos_plot(<span class="st">'Font Size'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-16-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="plot-sizewidth" class="level3" data-number="3.5">
+<h3 data-number="3.5" class="anchored" data-anchor-id="plot-sizewidth"><span class="header-section-number">3.5</span> Plot size/width</h3>
+<p>In addition to font sizes, line plot widths (or marker sizes in scatter plots) play a crucial role in the readability and visual balance of scientific figures. In Matplotlib, the default line width is set to 1.5, which works well for plots with a single data series. However, when a figure contains multiple lines, especially in comparative plots with several legends, it’s often better to use thinner lines (e.g., 0.75 to 1.25) to prevent visual clutter and overlapping. This approach helps maintain clarity and makes it easier for the reader to distinguish between different datasets.</p>
+<p>For dense visualizations like spaghetti plots, where many time series or scenarios are shown together, it’s advisable to use very thin lines (e.g., 0.5 or less) for most of the data, while highlighting key lines, such as the mean or a reference scenario, with thicker widths (e.g., 1.5 to 2). This creates a natural visual hierarchy, guiding the reader’s attention to the most important information. Be sure to adjust these values according to the plot type and assess how well they integrate into the overall visual composition.</p>
+<div id="9c946cdd" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Line width for plots</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'lines.linewidth'</span>] <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>sincos_plot(<span class="st">'Line Width'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-17-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="legend" class="level3" data-number="3.6">
+<h3 data-number="3.6" class="anchored" data-anchor-id="legend"><span class="header-section-number">3.6</span> Legend</h3>
+<p>Legends help readers understand what each line or marker in a figure represents. A well-placed, cleanly styled legend can improve clarity, while a poorly positioned one may overlap with data or clutter the figure. By default, Matplotlib uses <code>loc='best'</code> to place the legend in an area that avoids overlapping with figure elements. While this automatic placement can be helpful, it doesn’t always produce ideal results, especially when the data fills most of the plot area or when the figure’s width changes.</p>
+<p>Matplotlib also offers <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.legend.html">standard positions</a> like ‘upper right’, ‘lower left’, etc., which work well when there’s unused space, such as when the data doesn’t span the entire y-axis. However, in more complex plots with overlapping lines or many datasets (e.g., spaghetti plots), even corner placements can interfere with the visual content.</p>
+<p>In such cases, it’s often better to move the legend outside the axes frame. If you are not using a title, placing the legend in a column format above the plot is also an option. To gain full control over legend positioning, especially outside the plot area, use the <code>bbox_to_anchor</code> argument with <code>loc</code>. This allows you to precisely position the legend relative to the axes.</p>
+<p>Here are some recommendations for legends:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 87%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Element</strong></th>
+<th><strong>Recommendation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Location</td>
+<td>Avoid overlap; place outside if needed using <code>bbox_to_anchor</code></td>
+</tr>
+<tr class="even">
+<td>Entries</td>
+<td>Use fewer legend entries when possible; highlight only key lines or groups</td>
+</tr>
+<tr class="odd">
+<td>Font</td>
+<td>Adjust font size to match or be slightly smaller than axis labels</td>
+</tr>
+<tr class="even">
+<td>Box</td>
+<td>Use only if it helps separate the legend from a dense background; consider using transparency</td>
+</tr>
+</tbody>
+</table>
+<div id="56820e46" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Font size has already been adjusted in the font size section</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Remove legend frame</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'legend.frameon'</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>sincos_plot(<span class="st">'Frame off'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-18-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="bbox_to_anchor-options" class="level4" data-number="3.6.1">
+<h4 data-number="3.6.1" class="anchored" data-anchor-id="bbox_to_anchor-options"><span class="header-section-number">3.6.1</span> <code>bbox_to_anchor</code> Options</h4>
+<p>You cannot directly set <code>bbox_to_anchor</code> through <code>rcParams</code>, as it is specific to individual legend placement logic at the figure or axes level. By default, <code>bbox_to_anchor</code> uses the axes coordinate system, where (0, 0) represents the lower-left corner and (1, 1) represents the upper-right corner of the axes. For example, setting <code>bbox_to_anchor=(1, 1)</code> with <code>loc='upper right'</code> positions the legend’s <em>upper right</em> corner at the <em>top-right corner</em> (1, 1) of the axes. In the figure below, the legend box is not exactly at the frame level due to default padding values. You can adjust these using the <code>legend.borderaxespad</code> option.</p>
+<p>For more discussion on how to use <code>bbox_to_anchor</code> with legend locations, check out this <a href="https://stackoverflow.com/questions/39803385/what-does-a-4-element-tuple-argument-for-bbox-to-anchor-mean-in-matplotlib/39806180#39806180">link</a>.</p>
+<div id="df48d7ff" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># rcParams['legend.loc'] = 'upper left' # legend location w.r.t bbox</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># rcParams['legend.frameon'] = True   # change it to false if needed</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot with legend outside the figure</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sincos_plot_right(title):</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, y_sin, label<span class="op">=</span><span class="st">'sin'</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, y_cos, label<span class="op">=</span><span class="st">'cos'</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">"Time (s)"</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    plt.ylabel(<span class="st">"Amplitude (m)"</span>)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    plt.title(title)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    plt.legend(loc<span class="op">=</span><span class="st">'upper left'</span>, bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">1</span>), frameon<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>sincos_plot_right(<span class="st">'bbox to anchor'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-19-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Let’s position the legend where the title is and disable the title.</p>
+<div id="a399a569" class="cell" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># rcParams['legend.loc'] = 'lower center' # legend location</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># rcParams['legend.frameon'] = False   # change it to true if needed</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Legend positioned in place of the title</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sincos_plot_middle():</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, y_sin, label<span class="op">=</span><span class="st">'sin'</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    plt.plot(x, y_cos, label<span class="op">=</span><span class="st">'cos'</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">"Time (s)"</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    plt.ylabel(<span class="st">"Amplitude (m)"</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># plt.title(title)     # disable title</span></span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># change legend to column format</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>    plt.legend(ncol<span class="op">=</span><span class="dv">2</span>, loc<span class="op">=</span><span class="st">'lower center'</span>, bbox_to_anchor<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">0.95</span>), frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>sincos_plot_middle()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-20-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="axes-frame-ticks-and-grid" class="level3" data-number="3.7">
+<h3 data-number="3.7" class="anchored" data-anchor-id="axes-frame-ticks-and-grid"><span class="header-section-number">3.7</span> Axes Frame, Ticks, and Grid</h3>
+<p>Beyond font types, sizes, line widths, and legend position, a few subtle yet critical visual elements include deciding whether to display the axes frame (spines), the use of grid lines, and configuring major and minor ticks. These elements contribute significantly to making figures more readable.</p>
+<p>Matplotlib applies a <a href="https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.margins.html">5% margin</a> around the data to provide visual padding. While some users prefer to remove these margins entirely for a tighter fit, it is generally better to retain them, especially when using inside ticks; the extra space ensures tick marks remain clearly visible. Adding a bit more margin along the y-axis can also improve the overall readability of the figure by preventing labels or data points from appearing too close to the edges. You can adjust these margin options based on the style you adopt.</p>
+<section id="axes-frame-spines" class="level4" data-number="3.7.1">
+<h4 data-number="3.7.1" class="anchored" data-anchor-id="axes-frame-spines"><span class="header-section-number">3.7.1</span> Axes Frame (Spines)</h4>
+<p>By default, Matplotlib draws a full box around the plot using four spines (top, right, bottom, and left). For scientific plots, minimalist designs are often preferred. Removing the top and right spines reduces visual clutter while maintaining enough structure and directing attention to the data, rather than to the borders. Keeping all spines is common in many research papers, as it is the default option in many tools. Additionally, if subplots are used in the figure, the frame helps to visually separate them. If you choose to keep all spines, you can make them less prominent by reducing the frame width and using a shade of gray.</p>
+<style>
+figcaption {
+  margin: auto;
+  text-align: center;
+}
+</style>
+<div id="19846bf6" class="cell" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Turn off right and top spines</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.spines.right'</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.spines.top'</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Customize axes options</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.linewidth'</span>] <span class="op">=</span> <span class="fl">0.6</span>   <span class="co"># line width of axes bounding box (default = 0.8)</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.edgecolor'</span>] <span class="op">=</span> <span class="st">'0.20'</span> <span class="co"># dark gray</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.xmargin'</span>] <span class="op">=</span> <span class="fl">0.02</span> <span class="co"># set x margin to 2%</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.ymargin'</span>] <span class="op">=</span> <span class="fl">0.10</span> <span class="co"># set y margin to 10%</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="co"># x and y tick styling</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.direction'</span>] <span class="op">=</span> <span class="st">'in'</span>  <span class="co"># default = out</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.major.size'</span>] <span class="op">=</span> <span class="dv">4</span>    <span class="co"># default = 3.5</span></span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.major.width'</span>] <span class="op">=</span> <span class="fl">0.7</span> <span class="co"># default = 0.8</span></span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.direction'</span>] <span class="op">=</span> <span class="st">'in'</span></span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.major.size'</span>] <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.major.width'</span>] <span class="op">=</span> <span class="fl">0.7</span></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>sincos_plot_middle()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-21-output-1.svg" class="img-fluid figure-img"></p>
+<figcaption>Figure caption: Top and right spines off</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="grid-lines-to-use-or-not" class="level4" data-number="3.7.2">
+<h4 data-number="3.7.2" class="anchored" data-anchor-id="grid-lines-to-use-or-not"><span class="header-section-number">3.7.2</span> Grid Lines: To Use or Not?</h4>
+<p>Grid lines can be helpful for interpreting data values at a glance. However, in many cases, grid lines are avoided to reduce clutter. If you choose to use them, opt for light gray, dashed, or low-opacity grid lines to ensure they don’t overpower the data. <a href="https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html">Styles</a> such as Seaborn’s darkgrid or ggplot, which use a gray background with white grid lines, are also commonly utilized, especially in the statistical field. These styles help maintain clarity while providing a structured background for the data.</p>
+<div id="bd0a57bc" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Turn top/right spines back on</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.spines.right'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.spines.top'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Enable grid</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.grid'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.grid.axis'</span>] <span class="op">=</span> <span class="st">'both'</span></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'grid.linewidth'</span>] <span class="op">=</span> <span class="fl">0.1</span>    <span class="co"># default = 0.8</span></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="co"># custom line style: 50 pt dash, a 40 pt space, a 50 pt dash, and another 40 pt space, and then the sequence repeats</span></span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'grid.linestyle'</span>] <span class="op">=</span> [<span class="dv">50</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">40</span>]   <span class="co"># default = -</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'grid.color'</span>] <span class="op">=</span> <span class="st">'0.4'</span>     <span class="co"># default = black</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>sincos_plot_right(<span class="st">'Grid'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-22-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="tick-marks-major-and-minor" class="level4" data-number="3.7.3">
+<h4 data-number="3.7.3" class="anchored" data-anchor-id="tick-marks-major-and-minor"><span class="header-section-number">3.7.3</span> Tick Marks: Major and Minor</h4>
+<p>Ticks are essential guides that help readers interpret the scale and values of your plot. Their appearance in terms of length, thickness, and especially direction can influence the readability of a figure. Major ticks indicate the primary divisions on each axis and are typically longer and thicker. Minor ticks offer finer granularity and are usually shorter and lighter; they are helpful in log-scale plots or when high precision is required. Avoid overcrowding the axes with too many ticks, as this can reduce readability. Scientific publications typically favor ‘in’ ticks, especially when top and right spines are removed. If the figure will be embedded in a complex layout (e.g., with surrounding text, annotations, or subplots), ‘out’ ticks may be appropriate to avoid overlap.</p>
+<div id="93701ffa" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Disable grid</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.grid'</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Minor ticks and extra styling</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.top'</span>] <span class="op">=</span> <span class="va">True</span>        <span class="co"># default = False</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.direction'</span>] <span class="op">=</span> <span class="st">'in'</span>  <span class="co"># default = out</span></span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.major.size'</span>] <span class="op">=</span> <span class="dv">4</span>    <span class="co"># default = 3.5</span></span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.major.width'</span>] <span class="op">=</span> <span class="fl">0.7</span> <span class="co"># default = 0.8</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.minor.visible'</span>] <span class="op">=</span> <span class="va">True</span>  <span class="co"># default = False</span></span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.minor.size'</span>] <span class="op">=</span> <span class="dv">2</span>    <span class="co"># default = 2</span></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.minor.width'</span>] <span class="op">=</span> <span class="fl">0.5</span> <span class="co"># default = 0.6</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.right'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.direction'</span>] <span class="op">=</span> <span class="st">'in'</span></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.major.size'</span>] <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.major.width'</span>] <span class="op">=</span> <span class="fl">0.7</span></span>
+<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.minor.visible'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.minor.size'</span>] <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.minor.width'</span>] <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>sincos_plot_right(<span class="st">'Ticks'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-23-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="color" class="level3" data-number="3.8">
+<h3 data-number="3.8" class="anchored" data-anchor-id="color"><span class="header-section-number">3.8</span> Color</h3>
+<p>Using color effectively, especially in scientific figures, requires more thought than simply relying on Matplotlib’s default color cycle, as color is a powerful tool in data visualization. While Matplotlib’s default colors are generally vibrant and distinct, they can become problematic when too many lines are plotted, the figure is printed in black and white, or when readers have color vision deficiencies. Although I won’t delve into the details of color theory, I recommend exploring articles and videos on this subject, as they often cover considerations for colorblind-friendly palettes and advice on avoiding certain color combinations, such as jet and rainbow color maps. When selecting color schemes, it’s useful to think in terms of the type of data you are visualizing. Here are three common categories:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 92%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data Type</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Qualitative</td>
+<td>For categorical or unordered data; use a palette of visually distinct, equally weighted colors without implying order (e.g., groups, categories, labels).</td>
+</tr>
+<tr class="even">
+<td>Sequential</td>
+<td>For data with a natural order (low to high); use gradients that move from light to dark or shift through a single hue (e.g., heatmaps, contour plots, density plots).</td>
+</tr>
+<tr class="odd">
+<td>Diverging</td>
+<td>For data centered around a reference point (e.g., zero or average); use two contrasting colors that meet at a neutral center to show variation in both directions (e.g., residuals, difference maps).</td>
+</tr>
+</tbody>
+</table>
+<p>Classic color combinations like orange and blue or red and green (with adjusted saturation and lightness to make them colorblind-friendly) are often used for qualitative comparisons. However, it’s best to avoid highly saturated or overly bright colors, especially yellow or cyan, as they can appear harsh and are difficult to read against white backgrounds.</p>
+<p>As a rule of thumb, try to limit the number of colors in a single figure to four or five. In many cases, high-quality figures can be created using only grayscale, combined with different line styles or marker shapes for distinction. In certain cases, color can be used to highlight important results, while the remaining elements can be in grayscale. When it comes to choosing color palettes, there are many resources and recommendations available. You can also create your own color palette with the help of these resources.</p>
+<p><strong><a href="https://www.youtube.com/watch?v=i-HAjex6VtM&amp;list=PLVCLJ15M9lbl-5PnNKCKeu2NtquLslqYF&amp;index=8">Principles of Beautiful Figures for Research Papers</a></strong> (watch the full video; highly recommended)</p>
+<p><strong><a href="http://mirrors.ctan.org/macros/latex/contrib/colorblind/colorblind_doc.pdf">Paul Tol Color Scheme</a></strong> (color-blind safe palettes; <strong><a href="https://observablehq.com/@jotasolano/paul-tol-schemes">Hex codes</a></strong>)</p>
+<p><strong><a href="https://davidmathlogic.com/colorblind/#%23D81B60-%231E88E5-%23FFC107-%23004D40">Coloring for Colorblindness</a></strong></p>
+<p><strong><a href="https://www.datawrapper.de/blog/colorguide">Your friendly guide to colors in data visualisation</a></strong></p>
+<p><strong><a href="https://www.simplifiedsciencepublishing.com/resources/best-color-palettes-for-scientific-figures-and-data-visualizations">Best Color Palettes for Scientific Figures and Data Visualizations</a></strong></p>
+<p><strong><a href="https://matplotlib.org/stable/users/explain/colors/colormaps.html">Choosing Colormaps in Matplotlib</a></strong></p>
+<p><strong><a href="https://seaborn.pydata.org/tutorial/color_palettes.html">Choosing Seaborn color palettes</a></strong></p>
+<div id="ee59164b" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Change color cycle using axes.prop_cycle parameter</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Set custom color cycle: Paul Tol's vibrant color palette</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="co"># All six colors are displayed in the following three color figures</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> cycler <span class="im">import</span> cycler</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.prop_cycle'</span>] <span class="op">=</span> (cycler(<span class="st">'color'</span>, [<span class="st">"#33BBEE"</span>, <span class="st">"#EE3377"</span>, <span class="st">"#0077BB"</span>, <span class="st">"#EE7733"</span>, <span class="st">"#CC3311"</span>, <span class="st">"#009988"</span>]))</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>sincos_plot_right(<span class="st">'Color'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-24-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="a3089ca8" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use grayscale color and linestyle cycle</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 0 - black; 0.3 - dark gray; 0.5 - medium gray; 0.7 - light gray; 0.85 - very light gray</span></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="co"># - solid; -- dashed; -. dash dot; : dotted; 0, (3, 5, 1, 5) custom dash pattern</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'axes.prop_cycle'</span>] <span class="op">=</span> (cycler(<span class="st">'color'</span>, [<span class="st">'0.00'</span>, <span class="st">'0.30'</span>, <span class="st">'0.50'</span>, <span class="st">'0.70'</span>, <span class="st">'0.85'</span>]) <span class="op">+</span></span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>                               cycler(<span class="st">'linestyle'</span>, [<span class="st">'-'</span>, <span class="st">'--'</span>, <span class="st">'-.'</span>, <span class="st">':'</span>, (<span class="dv">0</span>, (<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">1</span>, <span class="dv">5</span>))]))</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Reduce clutter</span></span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'xtick.minor.visible'</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'ytick.minor.visible'</span>] <span class="op">=</span> <span class="va">False</span></span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>sincos_plot_right(<span class="st">'Grayscale'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-25-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="pyplot-complete-code" class="level3" data-number="3.9">
+<h3 data-number="3.9" class="anchored" data-anchor-id="pyplot-complete-code"><span class="header-section-number">3.9</span> <code>pyplot</code> complete code</h3>
+<p>What we have done so far can also be achieved using <code>pyplot</code> functions. The code below is a complete example of how to create a simple figure using <code>pyplot</code> with all the discussed features.</p>
+<div id="3e07d7a2" class="cell" data-execution_count="25">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset and rebuild final figure using pyplot</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate x values and corresponding sine and cosine values</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">200</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>y_sin <span class="op">=</span> np.sin(x)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>y_cos <span class="op">=</span> np.cos(x)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Reset Matplotlib configuration to default settings</span></span>
+<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update(plt.rcParamsDefault)</span>
+<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Update font settings for LaTeX-style appearance</span></span>
+<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'serif'</span></span>
+<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'font.serif'</span>] <span class="op">=</span> <span class="st">'cmr10'</span></span>
+<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">'mathtext.fontset'</span>] <span class="op">=</span> <span class="st">'cm'</span></span>
+<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>rcParams[<span class="st">"axes.formatter.use_mathtext"</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a new figure with a custom aspect ratio (width, height)</span></span>
+<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">6.5</span> <span class="op">*</span> <span class="fl">0.4</span>))</span>
+<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot sine and cosine curves with customized styles</span></span>
+<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y_sin, label<span class="op">=</span><span class="st">'sin'</span>, linewidth<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span> <span class="st">"#CC3311"</span>)</span>
+<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y_cos, label<span class="op">=</span><span class="st">'cos'</span>, linewidth<span class="op">=</span><span class="dv">1</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, color<span class="op">=</span><span class="st">"#009988"</span>)</span>
+<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Axis labels and title</span></span>
+<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Time (s)"</span>, fontsize<span class="op">=</span><span class="dv">11</span>, labelpad<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Amplitude (m)"</span>, fontsize<span class="op">=</span><span class="dv">11</span>, labelpad<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'pyplot'</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Customize tick parameters</span></span>
+<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a>plt.tick_params(</span>
+<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a>    axis<span class="op">=</span><span class="st">'both'</span>, labelsize<span class="op">=</span><span class="dv">10</span>, which<span class="op">=</span><span class="st">'major'</span>,</span>
+<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a>    direction<span class="op">=</span><span class="st">'in'</span>, top<span class="op">=</span><span class="va">True</span>, right<span class="op">=</span><span class="va">True</span>, length<span class="op">=</span><span class="dv">4</span>, width<span class="op">=</span><span class="fl">0.75</span></span>
+<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Enable and style minor ticks</span></span>
+<span id="cb21-38"><a href="#cb21-38" aria-hidden="true" tabindex="-1"></a>plt.minorticks_on()</span>
+<span id="cb21-39"><a href="#cb21-39" aria-hidden="true" tabindex="-1"></a>plt.tick_params(axis<span class="op">=</span><span class="st">'both'</span>, which<span class="op">=</span><span class="st">'minor'</span>, direction<span class="op">=</span><span class="st">'in'</span>,</span>
+<span id="cb21-40"><a href="#cb21-40" aria-hidden="true" tabindex="-1"></a>                top<span class="op">=</span><span class="va">True</span>, right<span class="op">=</span><span class="va">True</span>, length<span class="op">=</span><span class="dv">2</span>, width<span class="op">=</span><span class="fl">0.5</span>)</span>
+<span id="cb21-41"><a href="#cb21-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-42"><a href="#cb21-42" aria-hidden="true" tabindex="-1"></a><span class="co"># Set margins around data for clarity</span></span>
+<span id="cb21-43"><a href="#cb21-43" aria-hidden="true" tabindex="-1"></a>plt.margins(x<span class="op">=</span><span class="fl">0.02</span>, y<span class="op">=</span><span class="fl">0.1</span>)</span>
+<span id="cb21-44"><a href="#cb21-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-45"><a href="#cb21-45" aria-hidden="true" tabindex="-1"></a><span class="co"># Add legend with custom location and font size</span></span>
+<span id="cb21-46"><a href="#cb21-46" aria-hidden="true" tabindex="-1"></a>plt.legend(</span>
+<span id="cb21-47"><a href="#cb21-47" aria-hidden="true" tabindex="-1"></a>    fontsize<span class="op">=</span><span class="dv">11</span>, loc<span class="op">=</span><span class="st">'upper left'</span>,</span>
+<span id="cb21-48"><a href="#cb21-48" aria-hidden="true" tabindex="-1"></a>    bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">1</span>), frameon<span class="op">=</span><span class="va">True</span></span>
+<span id="cb21-49"><a href="#cb21-49" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb21-50"><a href="#cb21-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-51"><a href="#cb21-51" aria-hidden="true" tabindex="-1"></a><span class="co"># Add text with LaTeX-style formatting</span></span>
+<span id="cb21-52"><a href="#cb21-52" aria-hidden="true" tabindex="-1"></a>plt.text(<span class="fl">2.5</span>, <span class="fl">0.8</span>, <span class="st">"$</span><span class="ch">\\</span><span class="st">sin(x)$"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb21-53"><a href="#cb21-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-54"><a href="#cb21-54" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the plot</span></span>
+<span id="cb21-55"><a href="#cb21-55" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-26-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="matplotlib-styles" class="level3" data-number="3.10">
+<h3 data-number="3.10" class="anchored" data-anchor-id="matplotlib-styles"><span class="header-section-number">3.10</span> Matplotlib Styles</h3>
+<p>While the <code>pyplot</code> functions allow you to achieve most styling tasks, using <a href="https://matplotlib.org/stable/users/explain/customizing.html">stylesheets or matplotlibrc</a> files can simplify the process compared to specifying parameters for each figure individually. Matplotlib offers a variety of built-in stylesheets that you can apply to your figures. These stylesheets are predefined collections of parameters that determine the appearance of various figure elements, such as colors, fonts, line styles, and more.</p>
+<p>Additionally, you have the option to create your own custom stylesheets. For instance, you can develop one based on the parameters we have discussed. Custom stylesheets can be tailored for different templates, such as single-column, double-column, or PowerPoint formats. This flexibility allows you to easily switch styles depending on the context in which you are using the figures. When preparing a figure for a journal article, you might choose a style optimized for publication. Conversely, for a presentation, you may opt for a style that is visually appealing and easy to read on a screen.</p>
+<p>To apply a style, use the <code>plt.style.use()</code> function and specify the name of the style you wish to use. For instance, to apply the ‘ggplot’ style, you would use: <code>plt.style.use('ggplot')</code>. You can also create custom styles by defining a <code>.mplstyle</code> file with your chosen parameters. To apply a custom style, simply provide the path to the <code>.mplstyle</code> file within the <code>plt.style.use()</code> function.</p>
+<p>The <code>.mplstyle</code> file, based on the <code>rcParams</code> we discussed, is available in the Code Links section to the right. If you use <code>bbox_to_anchor</code>, it must be explicitly specified in the <code>plt.legend</code> function. You can adjust the parameters as needed.</p>
+<section id="style-sheets" class="level4" data-number="3.10.1">
+<h4 data-number="3.10.1" class="anchored" data-anchor-id="style-sheets"><span class="header-section-number">3.10.1</span> Style sheets</h4>
+<p><strong><a href="https://matplotlib.org/stable/gallery/style_sheets/style_sheets_reference.html">Matplotlib style sheets reference</a></strong></p>
+<p><strong><a href="https://github.com/garrettj403/SciencePlots/tree/master">Science Plots</a></strong> (Matplotlib styles for scientific figures)</p>
+</section>
+<section id="popular-matplotlib-wrappers" class="level4" data-number="3.10.2">
+<h4 data-number="3.10.2" class="anchored" data-anchor-id="popular-matplotlib-wrappers"><span class="header-section-number">3.10.2</span> Popular Matplotlib wrappers</h4>
+<p><strong><a href="https://seaborn.pydata.org/index.html">Seaborn</a></strong> (statistical data visualization)</p>
+<p><strong><a href="https://ultraplot.readthedocs.io/en/latest/index.html">UltraPlot</a></strong> (create publication-quality figures; formerly known as ProPlot)</p>
+<p><strong><a href="https://plotnine.org/">plotnine</a></strong> (implementation of the grammar of graphics in Python, similar to ggplot2 in R)</p>
+<div id="6d518242" class="cell" data-execution_count="26">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load custom style</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>plt.style.use(<span class="st">'default'</span>)    <span class="co"># Reset to default settings</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>plt.style.use(<span class="st">'letter12.mplstyle'</span>)</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y_sin, label<span class="op">=</span><span class="st">'sin'</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y_cos, label<span class="op">=</span><span class="st">'cos'</span>)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Time (s)"</span>)</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Amplitude (m)"</span>)</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'letter12.mplstyle'</span>)</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>plt.legend(bbox_to_anchor<span class="op">=</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-27-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="multiple-subplots" class="level3" data-number="3.11">
+<h3 data-number="3.11" class="anchored" data-anchor-id="multiple-subplots"><span class="header-section-number">3.11</span> Multiple Subplots</h3>
+<p>So far, we have focused on creating a single subplot using the <code>pyplot</code> implicit interface. However, in many cases, you may need to create multiple subplots within a single figure. This is especially common when comparing different datasets or visualizing multiple aspects of the same data. We can create multiple subplots using the <code>plt.subplots()</code> function. This function allows you to specify the number of rows and columns of subplots, as well as their size and layout.</p>
+<div id="69e7a5a8" class="cell" data-execution_count="27">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>plt.subplots(<span class="dv">2</span>, <span class="dv">1</span>, figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">6.5</span> <span class="op">*</span> <span class="fl">0.75</span>), sharex<span class="op">=</span><span class="va">True</span>, gridspec_kw<span class="op">=</span>{<span class="st">'hspace'</span>: <span class="fl">0.1</span>})</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">211</span>)    <span class="co"># same as plt.subplot(2, 1, 1)</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y_sin, label<span class="op">=</span><span class="st">'sin'</span>, color<span class="op">=</span><span class="ss">f'C</span><span class="sc">{</span><span class="dv">0</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.xlabel("Time (s)")</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Amplitude (m)"</span>)</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Sine plot'</span>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">212</span>)    <span class="co"># same as plt.subplot(2, 1, 2)</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y_cos, label<span class="op">=</span><span class="st">'cos'</span>, color<span class="op">=</span><span class="ss">f'C</span><span class="sc">{</span><span class="dv">1</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Time (s)"</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Amplitude (m)"</span>)</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Cosine plot'</span>)</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-28-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="de53068f" class="cell" data-execution_count="28">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">7.5</span>, <span class="fl">7.5</span> <span class="op">*</span> <span class="fl">0.3</span>), sharey<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.get_layout_engine().set(w_pad=4 / 72, h_pad=4 / 72, hspace=0.2,</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>                            <span class="co"># wspace=0.2)</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.subplots_adjust(wspace=0.4)  # Adjust space between subplots</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">121</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y_sin, label<span class="op">=</span><span class="st">'sin'</span>, color<span class="op">=</span><span class="ss">f'C</span><span class="sc">{</span><span class="dv">0</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Time (s)"</span>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Amplitude (m)"</span>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Sine plot'</span>)</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>plt.subplot(<span class="dv">122</span>)</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>plt.plot(x, y_cos, label<span class="op">=</span><span class="st">'cos'</span>, color<span class="op">=</span><span class="ss">f'C</span><span class="sc">{</span><span class="dv">1</span><span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Time (s)"</span>)</span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="co"># plt.ylabel("Amplitude (m)")</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Cosine plot'</span>)</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="high-quality-figures-matplotlib_files/figure-html/cell-29-output-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

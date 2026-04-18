@@ -1,0 +1,59 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - /posts/high-quality-figures-matplotlib/letter12.mplstyle
+
+website:
+  title: "Tools and Workflows"
+  page-navigation: true
+  back-to-top-navigation: true
+  search:
+    location: navbar
+    type: overlay
+  navbar:
+    search: true
+    # left:
+      # - icon: house
+      #   href: index.qmd
+      #   text: " "
+format:
+    html:
+        theme:
+            - cosmo
+            - style.scss
+        css: styles.css
+        mainfont: "EB Garamond, Georgia, serif"
+        monofont: Fira Code, consolas, courier, monospace
+        highlight-style: github
+        html-math-method:
+            method: mathjax
+            url: "https://cdn.jsdelivr.net/npm/mathjax@4.0.0-beta.4/tex-mml-chtml.js"
+        include-in-header:
+            text: |
+                <style>
+                @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap')
+                @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap')
+                </style>
+
+        # Provides a navigation menu for the content on the page
+        toc: true
+        toc-location: right-body
+
+        # number sections like a latex article
+        number-sections: true
+        number-depth: 3
+        shift-heading-level-by: 1
+
+        anchor-sections: true
+
+        # provide code copy button
+        code-copy: true
+
+        link-external-icon: true
+        link-external-newwindow: true
+
+        lang: en
+
+        # remove html comments from source
+        strip-comments: true

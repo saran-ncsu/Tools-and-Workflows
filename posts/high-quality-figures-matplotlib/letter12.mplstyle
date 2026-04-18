@@ -1,0 +1,60 @@
+# Custom Matplotlib Style Sheet (letter12.mplstyle)
+# This style sheet is designed for use with letter-sized figures (8.5 x 11 inches)
+# and is optimized for a 6.5 x 2.6 inch figure size.
+
+# Font settings
+font.family: serif
+font.serif: cmr10
+mathtext.fontset: cm
+axes.formatter.use_mathtext: True
+
+# Figure size and DPI
+figure.figsize: 6.5, 2.6  # Width = 6.5 inches, Height = 6.5 * 0.4
+figure.dpi: 150
+savefig.dpi: 300
+figure.constrained_layout.use: True
+
+# Axes settings
+axes.labelsize: 11
+axes.labelpad: 5
+axes.titlesize: 12
+axes.linewidth: 0.6
+axes.edgecolor: 0.20
+axes.xmargin: 0.02
+axes.ymargin: 0.10
+axes.grid: False
+
+# Tick settings
+xtick.labelsize: 10
+xtick.direction: in
+xtick.major.size: 4
+xtick.major.width: 0.7
+xtick.minor.visible: True
+xtick.minor.size: 2
+xtick.minor.width: 0.5
+xtick.top: True
+
+ytick.labelsize: 10
+ytick.direction: in
+ytick.major.size: 4
+ytick.major.width: 0.7
+ytick.minor.visible: True
+ytick.minor.size: 2
+ytick.minor.width: 0.5
+ytick.right: True
+
+# Legend settings
+legend.fontsize: 11
+legend.loc: upper left
+
+# Line settings
+lines.linewidth: 1
+
+# Color cycle
+# Paul Tol's vibrant color palette
+axes.prop_cycle: cycler('color', ["0077BB", "EE7733", "CC3311", "009988", "33BBEE", "EE3377"])
+
+# Grid settings (if enabled)
+# grid.linewidth: 0.1
+# grid.linestyle: [50, 40, 50, 40]
+# grid.color: 0.4

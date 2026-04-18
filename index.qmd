@@ -1,0 +1,22 @@
+---
+title: ""
+listing:
+  contents: posts
+  sort: "date-modified desc"
+  type: default
+  categories: true
+  sort-ui: false
+  filter-ui: false
+  fields: [date, date-modified, image, categories, description, title]
+  field-types:
+    date: date
+    date-modified: date
+  field-display-names:
+    title: "Title"
+    date: "Created"
+    date-modified: "Modified"
+page-layout: full
+title-block-banner: false
+---
+
+
